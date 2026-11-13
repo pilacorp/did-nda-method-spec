@@ -6,9 +6,13 @@
 
 ## 1. Introduction
 
-The `did:ndc` method identifies subjects (People, item, location, activity) in the **Verifiable Data Registry (VDR)** powered by the **NDA Chain blockchain**. It is a hybrid architecture designed to provide secure, verifiable, and portable digital identities.
+The `did:ndc` method provides decentralized identifiers for individuals, organizations, assets, and other entities participating in national data management, public administration, and government-authorized activities. It is designed for the government and public-sector identity ecosystem governed and operated by the **National Data Center (NDC)**.
 
-This system follows W3C DID standards, leveraging the NDA Chain for immutable record-keeping of minimal data (like public key references) while storing richer DID Documents off-chain. This hybrid approach balances decentralization with practical governance and scalability.
+Although `did:ndc` and `did:nda` use the same underlying infrastructure, including the **NDA Chain blockchain** and **Verifiable Data Registry (VDR)**, they serve different identity ecosystems. `did:nda` supports civilian, commercial, and digital-economy use cases under the governance of the National Data Association, while `did:ndc` supports identities that require government authority, official accountability, and compliance with applicable laws and regulations. Separate method names make the governing authority, issuance policies, and trust framework of a DID explicit.
+
+The existence of two separate DID methods is therefore intentional. The `did:nda` and `did:ndc` prefixes distinguish the identity ecosystem and origin of each DID, allowing users and systems to understand whether it belongs to the civilian and commercial ecosystem or the government and public-sector ecosystem. This distinction makes it possible to apply the appropriate governance framework, issuance and authorization policies, lifecycle-management rules, and trust requirements when a DID is created, resolved, or used.
+
+This system follows W3C DID standards and uses a hybrid architecture: the NDA Chain provides an authoritative record of DID-related data, while richer DID Documents are stored in the VDR and retrieved through the resolver service. This approach combines verifiability and portability with the governance, authorization, and lifecycle-management requirements of public-sector identities.
 
 Resolution is handled by a dedicated resolver service, ensuring that DID Documents are retrievable without querying the blockchain directly for all data, which enhances privacy and efficiency.
 
